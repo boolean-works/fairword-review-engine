@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fairword cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Onest:wght@400;600;700&family=Martian+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root { --foam:#f7f6f2; --ink:#1d232a; --ink2:#50565e; --kelp:#0e5a73; --deep:#1d232a; --tide:#0e5a73; --sand:#fbf0d4; --line:#d9d6cc; --coral:#a63a1f; --amber:#f2b01e; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--foam); color: var(--ink); font-family: "Onest", system-ui, sans-serif; overflow: hidden; position: relative;
+    background-image: radial-gradient(900px 520px at 100% -10%, #dcebf0, transparent 65%), radial-gradient(800px 420px at -10% 110%, #f6e7c2, transparent 65%); }
+  .browser { position: absolute; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(29,35,42,.2); outline: 1px solid var(--line); }
+  .browser .bar { height: 34px; background: #ecebe5; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #cdcac0; display: block; }
+  .browser .bar span { margin-left: 12px; font: 12px "Martian Mono", ui-monospace, monospace; color: var(--ink2); }
+  .browser img, .phone img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; background: var(--deep); border-radius: 34px; box-shadow: 0 30px 70px rgba(29,35,42,.28); }
+  .phone .scr { overflow: hidden; border-radius: 24px; background: #fff; }
+  .eyebrow { font: 500 14px "Martian Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--kelp); }
+  .chip { display: inline-flex; align-items: center; padding: 7px 14px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600; }
+  h1 { font-family: "Bitter", Georgia, serif; font-weight: 700; letter-spacing: -.015em; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 44) => `<div style="display:flex;align-items:center;gap:12px">
+  <svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e5a73"/><path d="M14 16h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 8v-8h-6a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#f7f6f2"/><path d="m32 20.5 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z" fill="#f2b01e" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  <div style="font-family:Bitter,Georgia,serif;font-weight:700;font-size:${Math.round(s * 0.6)}px">Fairword</div></div>`
+const browser = (img, style, h, url = "fairword-review-engine.vercel.app", top = 0) => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}" style="margin-top:-${top}px"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div style="position:absolute;left:88px;top:64px;right:88px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(40)}<p style="font:14px 'Martian Mono',monospace;color:var(--ink2)">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:50px;line-height:1.1;margin-top:36px;max-width:1380px">${title}</h1>
+    <p style="font-size:21px;line-height:1.5;margin-top:16px;color:var(--ink2);max-width:1300px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:84px;top:96px;width:560px">
+    ${mark(54)}
+    <p class="eyebrow" style="margin-top:56px">Review engine · requests · replies · private feedback</p>
+    <h1 style="font-size:64px;line-height:1.05;margin-top:18px">More Google reviews. Every one answered.</h1>
+    <p style="font-size:20px;line-height:1.5;margin-top:26px;color:var(--ink2)">One request after every job and one follow-up, a private line to the owner next to the public link, and a reply drafted for every review that the owner approves.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px"><span class="chip">No review gating</span><span class="chip">No incentives</span><span class="chip">Never auto-posts</span><span class="chip">Numbers from the event log</span></div>
+    <p style="font-size:14px;line-height:1.5;margin-top:26px;color:var(--ink2)">Sample garage is fictional. Dashboard figures come from a simulated history run through the real engine.</p>
+  </div>
+  ${browser("desktop-outbox", "left:690px;top:100px;width:850px", 560, "fairword-review-engine.vercel.app/demo")}
+  ${browser("desktop-dashboard", "left:760px;top:740px;width:780px", 360, "fairword-review-engine.vercel.app/dashboard", 110)}`
+} else if (mode === "og") {
+  html = `
+  <div style="position:absolute;left:56px;top:60px;width:450px">
+    ${mark(38)}
+    <p class="eyebrow" style="margin-top:30px;font-size:13px">Review engine</p>
+    <h1 style="font-size:46px;line-height:1.05;margin-top:14px">More Google reviews. Every one answered.</h1>
+    <p style="font-size:17px;line-height:1.5;margin-top:18px;color:var(--ink2)">Requests to every customer, a private line to the owner, and replies the owner approves.</p>
+  </div>
+  ${browser("desktop-outbox", "left:540px;top:60px;width:620px", 500, "fairword-review-engine.vercel.app/demo")}`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${browser(q.get("shot"), "left:92px;top:356px;width:1416px", 790, q.get("url") || undefined)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 462}px;top:${i === 1 ? 340 : 380}px;width:378px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
