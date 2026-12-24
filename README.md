@@ -134,14 +134,14 @@ Sources are listed on `/how-it-works#sources`, all checked 24 December 2026. leg
   - reply checks for phone numbers, plates and requests to change a review
   - fold replay
   - sample determinism, reserved numbers, and dashboard reconciliation with the log
-- Playwright (`pnpm test:e2e`, desktop and Pixel 7): **29 passing locally** (the mobile-menu test only runs on the phone profile). Each public page loads, fits at mobile width, has 44px tap targets and passes axe-core (WCAG 2.2 AA plus structural rules). The flows tested are:
+- Playwright (`pnpm test:e2e`, desktop and Pixel 7): **29 passing locally and 29 against the live site** (the mobile-menu test only runs on the phone profile). The first live run lost one test to a network timeout loading Vercel's static files; the full re-run passed. Each public page loads, fits at mobile width, has 44px tap targets and passes axe-core (WCAG 2.2 AA plus structural rules). The flows tested are:
   - a completed job leads to a request with both links, then a demo review, then a template draft with the AI-off banner, then a blocked bad reply, then approval in sandbox
   - private feedback reaches the inbox and is resolved, and the follow-up still goes out
   - real-looking phone numbers are refused
   - the message check refuses gating and incentives
   - the dashboard formulas, the cited sources and the mobile menu
   - the API guards
-- Lighthouse (mobile, live site): see below once deployed.
+- Lighthouse (mobile, live site, 24 December 2026): **100 / 100 / 100 / 100** on all six public pages (`/`, `/demo`, `/inbox`, `/dashboard`, `/settings`, `/how-it-works`).
 
 ---
 
